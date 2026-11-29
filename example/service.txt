@@ -1,0 +1,54 @@
+package com.example.mslabspringboottest.service;
+
+import com.example.mslabspringboottest.model.Student;
+import com.example.mslabspringboottest.repository.StudentRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StudentService {
+
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    public List<Student> findAll() {
+        return studentRepository.findAll();
+    }
+
+    public Student findById(String usn) {
+        return studentRepository.findById(usn).orElse(null);
+    }
+
+    public Student save(Student student) {
+        return studentRepository.save(student);
+    }
+
+    public void deleteById(String usn) {
+        studentRepository.deleteById(usn);
+    }
+
+    public void deleteAll() {
+        studentRepository.deleteAll();
+    }
+
+    public Student update(String usn, Student student) {
+
+        Student existing = studentRepository.findById(usn).orElse(null);
+
+        if (existing == null) {
+            return null;
+        }
+
+        existing.setStudentName(student.getStudentName());
+        existing.setBranch(student.getBranch());
+        existing.setSemester(student.getSemester());
+        existing.setCgpa(student.getCgpa());
+        existing.setEmailId(student.getEmailId());
+
+        return studentRepository.save(existing);
+    }
+}

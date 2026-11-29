@@ -1,0 +1,30 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms99cs001-nginx-deployment
+  namespace: ms99cs001
+  labels:
+    app: ms99cs001-nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ms99cs001-nginx
+  template:
+    metadata:
+      labels:
+        app: ms99cs001-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/nginx
+          ports:
+            - containerPort: 80
+
+oc set image deployment/ms99cs001-nginx-deployment 
+nginx=registry.lab.elarisystems.com/default/httpd --namespace=ms99cs001 
+oc rollout status deployment/ms99cs001-nginx-deployment --namespace=ms99cs001 
+oc describe deploy ms99cs001-nginx-deployment --namespace=ms99cs001 | grep Image 
+Verify the new image is serving (the page now shows “It works!” from Apache httpd): 
+curl http://ms99cs001-nginx-route-ms99cs001.apps.lab.elarisystems.com

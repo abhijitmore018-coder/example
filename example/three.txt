@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms99cs001-nginx-deployment
+  namespace: ms99cs001
+  labels:
+    app: ms99cs001-nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ms99cs001-nginx
+  template:
+    metadata:
+      labels:
+        app: ms99cs001-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/nginx
+          ports:
+            - containerPort: 80
+
+oc run ms99cs001-nginx1 --image=registry.lab.elarisystems.com/default/nginx -
+restart=Never --labels=app=ms99cs001-v1 --namespace=ms99cs001 
+oc run ms99cs001-nginx2 --image=registry.lab.elarisystems.com/default/nginx -
+restart=Never --labels=app=ms99cs001-v1 --namespace=ms99cs001 
+oc run ms99cs001-nginx3 --image=registry.lab.elarisystems.com/default/nginx -
+restart=Never --labels=app=ms99cs001-v1 --namespace=ms99cs001 
+oc get po --show-labels  --namespace=ms99cs001 
+oc get po -l app=ms99cs001-v2 --namespace=ms99cs001 
+oc label po ms99cs001-nginx1 ms99cs001-nginx2 ms99cs001-nginx3 app- -
+namespace=ms99cs001 
+Clean up (each student project is limited to 4 CPU, roughly 8 containers, so delete pods you 
+no longer need): 
+oc delete po ms99cs001-nginx1 ms99cs001-nginx2 ms99cs001-nginx3 -
+namespace=ms99cs001
+

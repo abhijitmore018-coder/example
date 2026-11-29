@@ -1,0 +1,53 @@
+            pod1_nw.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testpod1
+  namespace: ms99cs001
+  labels:
+    app: testpod1
+spec:
+  containers:
+    - name: c02
+      image: registry.lab.elarisystems.com/default/nginx
+      ports:
+        - containerPort: 80
+
+
+                pod2_nw.yaml 
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testpod2
+  namespace: ms99cs001
+spec:
+  affinity:
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app: testpod1
+          topologyKey: kubernetes.io/hostname
+  containers:
+    - name: c03
+      image: registry.lab.elarisystems.com/default/httpd
+      ports:
+        - containerPort: 80
+
+The podAffinity rule makes the scheduler place testpod2 on the same node as testpod1. 
+oc apply --namespace ms99cs001 -f pod1_nw.yaml 
+oc apply --namespace ms99cs001 -f pod2_nw.yaml 
+oc get pod testpod1 testpod2 --namespace ms99cs001 -o custom
+columns=NAME:metadata.name,IP:status.podIP,NODE:spec.nodeName 
+oc exec --namespace ms99cs001 testpod1 -it -c c02 -- /bin/bash 
+apt update 
+apt install curl 
+curl testpod1:80 
+curl localhost:80 
+curl <testpod2_ip>:80 
+oc exec --namespace ms99cs001 testpod2 -it -c c03 -- /bin/bash 
+apt update 
+apt install curl 
+curl <testpod1_ip>:80 
+Clean up (after the lab): 
+oc delete project ms99cs001

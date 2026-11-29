@@ -1,0 +1,27 @@
+sudo systemctl stop mysql
+sudo /opt/lampp/lampp version
+sudo /opt/lampp/lampp startmysql
+sudo /opt/lampp/lampp status
+sudo /opt/lampp/bin/mysql -u root
+create database mybookdb;
+show databases;
+http://localhost/phpmyadmin
+
+Rules: method after -X, header in double quotes, JSON in single quotes, JSON keys = Java field names 
+(studentName, emailId). Numbers without quotes. Use a USN that exists for GET one, PUT and DELETE. 
+1. Read all: 
+curl http://localhost:8080/students 
+2. Create: 
+curl -X POST http://localhost:8080/students -H "Content-Type: application/json" -d 
+'{"usn":"1ms23cs190","studentName":"John 
+Doe","branch":"CSE","semester":5,"cgpa":9.0,"emailId":"johndoe123@gmail.com"}' 
+3. Read one: 
+curl http://localhost:8080/students/1ms23cs190 
+4. Update (usn comes from the URL, not the body): 
+curl -X PUT http://localhost:8080/students/1ms23cs190 -H "Content-Type: 
+application/json" -d '{"studentName":"Hello 
+Doe","branch":"ETE","semester":6,"cgpa":9.0,"emailId":"hello123@gmail.com"}' 
+5. Delete one: 
+curl -X DELETE http://localhost:8080/students/1MS23IS014 
+6. Read all again to confirm: 
+curl http://localhost:8080/students

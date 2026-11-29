@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ms99cs001-nginx-deployment
+  namespace: ms99cs001
+  labels:
+    app: ms99cs001-nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ms99cs001-nginx
+  template:
+    metadata:
+      labels:
+        app: ms99cs001-nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/nginx
+          ports:
+            - containerPort: 80
+
+Command to create name space: 
+oc new-project ms99cs001 
+Command to deploy: 
+oc apply -f dep.yaml 
+Command to check pods: 
+oc get pods --namespace=ms99cs001 
+Command to create a service for the deployment: 
+oc expose deployment ms99cs001-nginx-deployment --name=ms99cs001-nginx-service --port=80 -n ms99cs001 
+Command to expose the service outside the cluster (create a route): 
+oc expose service ms99cs001-nginx-service --name=ms99cs001-nginx-route -n ms99cs001 
+To get the URL of the route: 
+oc get route -n ms99cs001 
+Open the browser and type: 
+http://ms99cs001-nginx-route-ms99cs001.apps.lab.elarisystems.com 
+Or send a request from the terminal: 
+curl http://ms99cs001-nginx-route-ms99cs001.apps.lab.elarisystems.com 
+

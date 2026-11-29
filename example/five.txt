@@ -1,0 +1,22 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ubuntunew
+  namespace: ms99cs001
+  labels:
+    app: ubuntunew
+spec:
+  containers:
+    - name: ubuntunew
+      image: registry.lab.elarisystems.com/default/ubuntu
+      env:
+        - name: MESSAGE
+          value: "Hello MSRIT"
+      command: ["/bin/echo"]
+      args: ["$(MESSAGE)"]
+  restartPolicy: Never
+
+oc apply -f dep_ubuntu_pod.yaml 
+oc logs ubuntunew --namespace=ms99cs001 
+oc delete pod ubuntunew --namespace=ms99cs001
